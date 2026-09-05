@@ -16,6 +16,18 @@ Use this catalog when adding CI to a product repo. The commands below are sugges
 
 For bug fixes, record the original reproduction, the log or experiment that locates the first incorrect behavior, and the passing rerun. A reviewer can challenge weak assertions or missing causal evidence. Keep automated review comments advisory.
 
+## Keep acceptance checks separate from the code they judge
+
+An agent that writes the code and also edits the checks that judge it can make a broken change pass by weakening the check. Treat acceptance checks and scenarios as a separate change with its own review.
+
+- Keep acceptance checks and scenarios under one path the repo names, apart from unit tests that change with the code.
+- Change that path in its own PR. Review it for what the check proves, not whether the code passes.
+- Run a CI guard that fails a PR touching both that path and other files. Load the guard from the base branch so the PR cannot edit it.
+- Make the guard a required status check so a flagged PR cannot merge.
+- Where possible, run checks the implementing agent cannot read or edit, and block the PR when they fail.
+
+[StrongDM keeps end-to-end scenarios outside the codebase](https://factory.strongdm.ai/) so agents cannot rewrite them. [Spotify runs verifiers the agent cannot see](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) and blocks the PR when they fail.
+
 ## Platform and release checks
 
 Run the same core scenario and assert the same outcome on each supported target. Keep one short feature map entry per scenario with the user entry point, command, expected result, and evidence.
