@@ -26,6 +26,12 @@ An agent that writes the code and also edits the checks that judge it can make a
 - Make the guard a required status check so a flagged PR cannot merge.
 - Where possible, run checks the implementing agent cannot read or edit, and block the PR when they fail.
 
+In this repo, acceptance checks and scenarios live under `acceptance/`. The [acceptance separation workflow](../.github/workflows/acceptance-separation.yml) fails any PR that changes `acceptance/` or the guard itself together with other files. Its [guard script](../.github/scripts/check-acceptance-separation.sh) reads changed paths on stdin, so you can run it locally:
+
+```sh
+git diff --name-only --no-renames main... | .github/scripts/check-acceptance-separation.sh
+```
+
 [StrongDM keeps end-to-end scenarios outside the codebase](https://factory.strongdm.ai/) so agents cannot rewrite them. [Spotify runs verifiers the agent cannot see](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3) and blocks the PR when they fail.
 
 ## Platform and release checks
