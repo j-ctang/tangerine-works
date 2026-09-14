@@ -19,6 +19,22 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 | Behavioral clones of third-party services, such as Okta, Jira, and Slack, let scenarios run beyond production rate limits. | Reject for now | No integrations exist yet; revisit if [#14] picks a stack with third-party services. |
 | "Code must not be written by humans" and "Code must not be reviewed by humans." | Reject | Conflicts with [#5], which starts with human approval and expands autonomy only on evidence. |
 
+## pstack (Lauren Tan)
+
+[Repo](https://github.com/cursor/plugins/tree/main/pstack) · [Verify guide](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md) · [Talk](https://www.youtube.com/watch?v=O_zcc6Xl12g)
+
+| Practice | Decision | Reason |
+| --- | --- | --- |
+| "Go deep first" before running many agents. Without verification, more agents "only gets you more unchecked work to review." | Fold into [#5] | Parallel agents belong to a higher autonomy level that verification must earn first. |
+| End each small unit of work in a check. "It compiles" is not evidence, so a change is exercised in the running product. | Fold into [#4] | Its verification policy already layers static checks under a workflow check. |
+| A feature map indexes what the app does and what result proves each feature works. | Fold into [#13] | That issue defines the entry format. |
+| Review keeps only findings a run proves, and the agent that judges a change is never the one that wrote it. | Fold into [#7] | The playbook review step should drop unproven findings and use a fresh reviewer. |
+
+The issue summarizes pstack as a fixed order of static checks, then runtime verification, then human review. The repo docs do not state that order; it was not checked against the talk.
+
+[#4]: https://github.com/j-ctang/tangerine-works/issues/4
 [#5]: https://github.com/j-ctang/tangerine-works/issues/5
+[#7]: https://github.com/j-ctang/tangerine-works/issues/7
+[#13]: https://github.com/j-ctang/tangerine-works/issues/13
 [#14]: https://github.com/j-ctang/tangerine-works/issues/14
 [#16]: https://github.com/j-ctang/tangerine-works/issues/16
