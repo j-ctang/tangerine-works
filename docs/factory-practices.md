@@ -32,6 +32,16 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 
 The issue summarizes pstack as a fixed order of static checks, then runtime verification, then human review. The repo docs do not state that order; it was not checked against the talk.
 
+## Spotify background coding agent
+
+[Source](https://engineering.atspotify.com/2025/12/feedback-loops-background-coding-agents-part-3)
+
+| Practice | Decision | Reason |
+| --- | --- | --- |
+| Verifiers activate from project contents and sit behind a tool, so "the agent doesn't know what the verification does and how." | Fold into [#16] | Same goal: the implementer cannot tune a change to the check. |
+| Verifiers run before a PR opens. "If one of the verifiers fails, the PR isn't opened." | Fold into [#4] | It makes the workflow check required for merge once the check catches a deliberate regression. |
+| An LLM judge compares the diff with the original prompt and vetoes changes outside the request. Spotify reports it vetoes about a quarter of sessions and has no evals for it yet. | Fold into [#7] | Use it as an advisory scope check in the playbook review; an unevaluated judge should not block. |
+
 [#4]: https://github.com/j-ctang/tangerine-works/issues/4
 [#5]: https://github.com/j-ctang/tangerine-works/issues/5
 [#7]: https://github.com/j-ctang/tangerine-works/issues/7
