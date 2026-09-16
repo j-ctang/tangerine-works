@@ -42,6 +42,15 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 | Verifiers run before a PR opens. "If one of the verifiers fails, the PR isn't opened." | Fold into [#4] | It makes the workflow check required for merge once the check catches a deliberate regression. |
 | An LLM judge compares the diff with the original prompt and vetoes changes outside the request. Spotify reports it vetoes about a quarter of sessions and has no evals for it yet. | Fold into [#7] | Use it as an advisory scope check in the playbook review; an unevaluated judge should not block. |
 
+## Anthropic C compiler
+
+[Source](https://www.anthropic.com/engineering/building-c-compiler)
+
+| Practice | Decision | Reason |
+| --- | --- | --- |
+| The verifier must be "nearly perfect, otherwise Claude will solve the wrong problem." Sixteen parallel agents helped only when there were many distinct failing tests. | Fold into [#5] | Verifier reliability is the evidence for moving to more parallel work. |
+| GCC served as a known-good oracle: most files built with GCC and the rest with the new compiler, so each agent could isolate a different bug. | Reject for now | A new product has no reference implementation; the catalog's `verify-regression` already compares against the base revision. Revisit if a reference implementation appears. |
+
 [#4]: https://github.com/j-ctang/tangerine-works/issues/4
 [#5]: https://github.com/j-ctang/tangerine-works/issues/5
 [#7]: https://github.com/j-ctang/tangerine-works/issues/7
