@@ -51,6 +51,15 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 | The verifier must be "nearly perfect, otherwise Claude will solve the wrong problem." Sixteen parallel agents helped only when there were many distinct failing tests. | Fold into [#5] | Verifier reliability is the evidence for moving to more parallel work. |
 | GCC served as a known-good oracle: most files built with GCC and the rest with the new compiler, so each agent could isolate a different bug. | Reject for now | A new product has no reference implementation; the catalog's `verify-regression` already compares against the base revision. Revisit if a reference implementation appears. |
 
+## Cognition Devin testing
+
+[Source](https://cognition.com/blog/testing-development)
+
+| Practice | Decision | Reason |
+| --- | --- | --- |
+| Before testing, Devin writes a test plan that "must be grounded in source, not assumptions." | Fold into [#7] | The playbook already asks for a pass/fail finish condition up front; it should cite the changed code. |
+| Devin states its expected behavior "right before performing an action" and marks each assertion passed, failed, or untested. | Fold into [#7] | Per-step assertions give reviewers inspectable evidence and keep untested apart from passed. |
+
 [#4]: https://github.com/j-ctang/tangerine-works/issues/4
 [#5]: https://github.com/j-ctang/tangerine-works/issues/5
 [#7]: https://github.com/j-ctang/tangerine-works/issues/7
