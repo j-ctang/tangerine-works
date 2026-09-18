@@ -16,7 +16,7 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 | --- | --- | --- |
 | End-to-end scenarios live outside the codebase, like a holdout set, because a stored test "can be lazily rewritten to match the code." | Fold into [#16] | That issue already keeps acceptance checks out of the implementer's control. |
 | A satisfaction score replaces pass/fail: the fraction of observed runs through all scenarios that likely satisfy the user. | Reject | The first workflow needs a clear pass/fail check; the catalog's `verify-agent` row covers trial thresholds if behavior varies. |
-| Behavioral clones of third-party services, such as Okta, Jira, and Slack, let scenarios run beyond production rate limits. | Reject for now | No integrations exist yet; revisit if [#14] picks a stack with third-party services. |
+| Behavioral clones of third-party services, such as Okta, Jira, and Slack, let scenarios run at volumes and rates beyond production limits. | Reject for now | No integrations exist yet; revisit if [#14] picks a stack with third-party services. |
 | "Code must not be written by humans" and "Code must not be reviewed by humans." | Reject | Conflicts with [#5], which starts with human approval and expands autonomy only on evidence. |
 
 ## pstack (Lauren Tan)
@@ -48,8 +48,8 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 
 | Practice | Decision | Reason |
 | --- | --- | --- |
-| The verifier must be "nearly perfect, otherwise Claude will solve the wrong problem." Sixteen parallel agents helped only when there were many distinct failing tests. | Fold into [#5] | Verifier reliability is the evidence for moving to more parallel work. |
-| GCC served as a known-good oracle: most files built with GCC and the rest with the new compiler, so each agent could isolate a different bug. | Reject for now | A new product has no reference implementation; the catalog's `verify-regression` already compares against the base revision. Revisit if a reference implementation appears. |
+| The verifier must be "nearly perfect, otherwise Claude will solve the wrong problem." Parallel agents helped when there were many distinct failing tests; on one large task, all 16 stalled on the same bug. | Fold into [#5] | Verifier reliability is the evidence for moving to more parallel work. |
+| GCC served as a known-good oracle: most files built with GCC and the rest with the new compiler, so agents could fix different bugs in parallel. | Reject for now | A new product has no reference implementation; the catalog's `verify-regression` already compares against the base revision. Revisit if a reference implementation appears. |
 
 ## Cognition Devin testing
 
@@ -60,6 +60,17 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 | Before testing, Devin writes a test plan that "must be grounded in source, not assumptions." | Fold into [#7] | The playbook already asks for a pass/fail finish condition up front; it should cite the changed code. |
 | Devin states its expected behavior "right before performing an action" and marks each assertion passed, failed, or untested. | Fold into [#7] | Per-step assertions give reviewers inspectable evidence and keep untested apart from passed. |
 
+## OpenAI harness engineering
+
+[Source](https://openai.com/index/harness-engineering/)
+
+| Practice | Decision | Reason |
+| --- | --- | --- |
+| Custom lint messages "inject remediation instructions into agent context." | Fold into [#3] | That issue already asks for actionable failure messages. |
+| `AGENTS.md` is a short table of contents, and a structured `docs/` directory is the system of record. | Adopt | The README stays a short index of links; detail lives in `docs/` and `verification/`. |
+| "Minimal blocking merge gates," because "corrections are cheap, and waiting is expensive." | Reject | It scales output before verification; OpenAI itself says this "would be irresponsible in a low-throughput environment." Revisit under [#5]. |
+
+[#3]: https://github.com/j-ctang/tangerine-works/issues/3
 [#4]: https://github.com/j-ctang/tangerine-works/issues/4
 [#5]: https://github.com/j-ctang/tangerine-works/issues/5
 [#7]: https://github.com/j-ctang/tangerine-works/issues/7
