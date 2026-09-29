@@ -12,5 +12,22 @@ Done when the reproduction fails on the old revision, passes on the fix, and the
 2. **Locate.** Add logs or run experiments until you find where behavior first goes wrong, not just where it surfaces. Done when you can point to the first incorrect value, state, or call with evidence.
 3. **Fix the root cause.** Change that point. Do not swallow errors, add retries, widen timeouts, or special-case the input. Change only what the fix needs. Done when the diff touches the cause and nothing unrelated.
 4. **Rerun.** Repeat the reproduction from step 1 unchanged. Done when the symptom is gone and the underlying invariant holds where practical.
+5. **Prove the check can fail.** Turn the reproduction into a regression check that asserts what a caller or user observes. Run it on the old revision and on the fix, using `verify-regression` from the [verification catalog](../verification/README.md). Done when the old revision fails on the expected assertion and the fix passes.
+6. **Sweep blind spots.** Before reporting, confirm you did not weaken or edit existing assertions to pass, mock out the code under test, or skip edge cases near the bug: empty, malformed, or duplicate input, dates and time zones, concurrent runs, and restart with persisted data. Done when each applicable risk is named with how it was handled.
 
 If a mitigation is shipped instead of the root fix, label it temporary and track the root fix in an issue.
+
+## Evidence
+
+Attach output a reviewer can inspect without rerunning anything:
+
+- The failing reproduction before the fix.
+- The log or experiment that shows where behavior first goes wrong.
+- The red/green regression run: command, both revisions, and the assertion that failed.
+- The passing rerun, plus logs or screenshots when the bug is visible in the UI.
+
+Never write "fixed" or "tested" without command output behind it.
+
+## Inconclusive
+
+If the check cannot run, report the result as inconclusive, not passed. State what blocked it (missing command, environment, or test data), what you ran instead, and what someone must do to run the real check. Report setup failures separately from assertion failures.
