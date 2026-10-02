@@ -1,5 +1,7 @@
 # Feature playbook
 
+Use this when adding new behavior. If existing behavior is wrong, use the [bug fix playbook](bug-fix.md).
+
 ## Finish condition
 
 Before writing code, state the pass/fail condition as a user-visible outcome a non-coder can check. Example: "Sign in, create a project, reload, and the project is listed." If the request has none, ask for one.

@@ -1,5 +1,7 @@
 # Bug fix playbook
 
+Use this when existing behavior is wrong. For new behavior, use the [feature playbook](feature.md).
+
 ## Finish condition
 
 Before changing code, write the pass/fail condition in plain words a non-coder can check. Example: "Add an item, restart the app, and the item is still there." If the request has none, ask for one.
