@@ -6,15 +6,15 @@ Use this when existing behavior is wrong. For new behavior, use the [feature pla
 
 Before changing code, write the pass/fail condition in plain words a non-coder can check. Example: "Add an item, restart the app, and the item is still there." If the request has none, ask for one.
 
-Done when the reproduction fails on the old revision, passes on the fix, and the evidence below is attached. Otherwise report the result as inconclusive.
+Done when the reproduction fails on the old revision, passes on the fix, and the evidence below is attached. If the check ran and failed, report the result as failed. If it could not run, report it as inconclusive.
 
 ## Steps
 
 1. **Reproduce.** Run the reported scenario through its normal entry point and capture the failing output. Done when the symptom appears on demand.
 2. **Locate.** Add logs or run experiments until you find where behavior first goes wrong, not just where it surfaces. Done when you can point to the first incorrect value, state, or call with evidence.
-3. **Fix the root cause.** Change that point. Do not swallow errors, add retries, widen timeouts, or special-case the input. Change only what the fix needs. Done when the diff touches the cause and nothing unrelated.
+3. **Fix the root cause.** Change that point. Do not swallow errors, add retries, widen timeouts, or special-case the input. Change only what the fix needs. Remove diagnostic logs added in step 2. Done when the diff touches the cause and nothing unrelated.
 4. **Rerun.** Repeat the reproduction from step 1 unchanged. Done when the symptom is gone and the underlying invariant holds where practical.
-5. **Prove the check can fail.** Turn the reproduction into a regression check that asserts what a caller or user observes. Run it on the old revision and on the fix, using `verify-regression` from the [verification catalog](../verification/README.md). Done when the old revision fails on the expected assertion and the fix passes.
+5. **Prove the check can fail.** Turn the reproduction into a regression check that asserts what a caller or user observes. Run it on the old revision and on the fix, using `verify-regression` from the [verification catalog](../verification/README.md) or the repo's equivalent command. If neither exists, run it by hand on both revisions and record each command. Done when the old revision fails on the expected assertion and the fix passes.
 6. **Sweep blind spots.** Before reporting, confirm you did not weaken or edit existing assertions to pass, mock out the code under test, or skip edge cases near the bug: empty, malformed, or duplicate input, dates and time zones, concurrent runs, and restart with persisted data. Done when each applicable risk is named with how it was handled.
 
 If a mitigation is shipped instead of the root fix, label it temporary and track the root fix in an issue.
