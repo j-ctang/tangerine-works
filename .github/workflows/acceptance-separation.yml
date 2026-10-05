@@ -5,7 +5,7 @@ name: Acceptance separation
 # checks out or runs code from the PR.
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, edited]
 
 permissions:
   contents: read
@@ -20,10 +20,19 @@ jobs:
           persist-credentials: false
           sparse-checkout: .github/scripts
       - name: Flag acceptance checks changed with other files
+        shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
         run: |
-          gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" \
-            --jq '.[] | .filename, (.previous_filename // empty)' \
-            | .github/scripts/check-acceptance-separation.sh
+          files_url="repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files"
+          gh api --paginate "$files_url" --jq '.[] | .filename' > "$RUNNER_TEMP/new.txt"
+          gh api --paginate "$files_url" --jq '.[] | .previous_filename // empty' > "$RUNNER_TEMP/old.txt"
+          listed=$(wc -l < "$RUNNER_TEMP/new.txt")
+          # The files API lists at most 3000 files; an incomplete list could hide checks.
+          if [ "$listed" -lt "$CHANGED_FILES" ]; then
+            echo "::error::Listed ${listed} of ${CHANGED_FILES} changed files, so the guard cannot verify this PR. Split it."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/new.txt" "$RUNNER_TEMP/old.txt" | .github/scripts/check-acceptance-separation.sh

@@ -23,6 +23,11 @@ while IFS= read -r path || [ -n "$path" ]; do
   fi
 done
 
+if [ "$((${#checks[@]} + ${#other[@]}))" -eq 0 ]; then
+  echo "::error::No changed paths read. The guard cannot verify this change."
+  exit 1
+fi
+
 if [ "${#checks[@]}" -gt 0 ] && [ "${#other[@]}" -gt 0 ]; then
   echo "::error::Acceptance checks changed with other files. Split them into separate PRs."
   echo "Acceptance checks:"
