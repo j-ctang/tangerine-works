@@ -14,7 +14,7 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 
 | Practice | Decision | Reason |
 | --- | --- | --- |
-| End-to-end scenarios live outside the codebase, like a holdout set, because a stored test "can be lazily rewritten to match the code." | Fold into [#16] | That issue already keeps acceptance checks out of the implementer's control. |
+| End-to-end scenarios often live outside the codebase, like a holdout set, because a stored test "can be lazily rewritten to match the code." | Adopt | Acceptance checks live under `acceptance/` and change in their own PR; see [keep acceptance checks separate](../verification/README.md#keep-acceptance-checks-separate-from-the-code-they-judge). |
 | A satisfaction score replaces pass/fail: the fraction of observed runs through all scenarios that likely satisfy the user. | Reject | The first workflow needs a clear pass/fail check; the catalog's `verify-agent` row covers trial thresholds if behavior varies. |
 | Behavioral clones of third-party services, such as Okta, Jira, and Slack, let scenarios run at volumes and rates beyond production limits. | Reject for now | No integrations exist yet; revisit if [#14] picks a stack with third-party services. |
 | "Code must not be written by humans" and "Code must not be reviewed by humans." | Reject | Conflicts with [#5], which starts with human approval and expands autonomy only on evidence. |
@@ -28,7 +28,7 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 | "Go deep first" before running many agents. Without verification, more agents "only gets you more unchecked work to review." | Fold into [#5] | Parallel agents belong to a higher autonomy level that verification must earn first. |
 | End each small unit of work in a check. "It compiles" is not evidence, so a change is exercised in the running product. | Fold into [#4] | Its verification policy already layers static checks under a workflow check. |
 | A feature map indexes what the app does and what result proves each feature works. | Fold into [#13] | That issue defines the entry format. |
-| Review keeps only findings a run proves, and the agent that judges a change is never the one that wrote it. | Fold into [#7] | The playbook review step should drop unproven findings and use a fresh reviewer. |
+| Review keeps only findings a run proves, and the agent that judges a change is never the one that wrote it. | Fold into [#7] | #7 should add a review step that drops unproven findings and uses a fresh reviewer. |
 
 The issue summarizes pstack as a fixed order of static checks, then runtime verification, then human review. The repo docs do not state that order; it was not checked against the talk.
 
@@ -38,9 +38,9 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 
 | Practice | Decision | Reason |
 | --- | --- | --- |
-| Verifiers activate from project contents and sit behind a tool, so "the agent doesn't know what the verification does and how." | Fold into [#16] | Same goal: the implementer cannot tune a change to the check. |
+| Verifiers activate from project contents and sit behind a tool that returns short failure messages, so "the agent doesn't know what the verification does and how" and its context stays small. | Fold into [#3] | That issue asks for concise, actionable failure output. |
 | Verifiers run before a PR opens. "If one of the verifiers fails, the PR isn't opened." | Fold into [#4] | It makes the workflow check required for merge once the check catches a deliberate regression. |
-| An LLM judge compares the diff with the original prompt and vetoes changes outside the request. Spotify reports it vetoes about a quarter of sessions and has no evals for it yet. | Fold into [#7] | Use it as an advisory scope check in the playbook review; an unevaluated judge should not block. |
+| An LLM judge compares the diff with the original prompt and vetoes changes outside the request. Spotify reports it vetoes about a quarter of sessions and has no evals for it yet. | Fold into [#7] | Add it to that review step as an advisory scope check; an unevaluated judge should not block. |
 
 ## Anthropic C compiler
 
@@ -76,4 +76,3 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 [#7]: https://github.com/j-ctang/tangerine-works/issues/7
 [#13]: https://github.com/j-ctang/tangerine-works/issues/13
 [#14]: https://github.com/j-ctang/tangerine-works/issues/14
-[#16]: https://github.com/j-ctang/tangerine-works/issues/16
