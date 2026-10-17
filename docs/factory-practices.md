@@ -30,7 +30,7 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 | A feature map indexes what the app does and what result proves each feature works. | Fold into [#13] | That issue defines the entry format. |
 | Review keeps only findings a run proves, and the agent that judges a change is never the one that wrote it. | Fold into [#7] | #7 should add a review step that drops unproven findings and uses a fresh reviewer. |
 
-The issue summarizes pstack as a fixed order of static checks, then runtime verification, then human review. The repo docs do not state that order; it was not checked against the talk.
+The [talk](https://ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine) describes an inverse trust pyramid: static checks at the wide base, then runtime verification, then prose guidance, with human review at the costly tip. Its order for automation is lint, clean up, verify, then scale out.
 
 ## Spotify background coding agent
 
@@ -44,7 +44,7 @@ The issue summarizes pstack as a fixed order of static checks, then runtime veri
 
 ## Anthropic C compiler
 
-[Source](https://www.anthropic.com/engineering/building-c-compiler)
+[Source](https://www.anthropic.com/research/building-c-compiler)
 
 | Practice | Decision | Reason |
 | --- | --- | --- |
