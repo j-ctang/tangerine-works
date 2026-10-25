@@ -20,6 +20,10 @@ Done when the reproduction fails on the old revision, passes on the fix, and the
 
 If a mitigation is shipped instead of the root fix, label it temporary and track the root fix in an issue.
 
+## Judgment calls
+
+When the request does not settle a call, follow [decide or ask](../docs/judgment.md). Record each call you decide in the [decision log](../docs/decisions.md) and list it in your report.
+
 ## Evidence
 
 Put this in the PR description, or in the final report when there is no PR, so a reviewer can inspect it without rerunning anything:
