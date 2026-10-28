@@ -22,13 +22,14 @@ If a mitigation is shipped instead of the root fix, label it temporary and track
 
 ## Judgment calls
 
-When the request does not settle a call, follow [decide or ask](../docs/judgment.md). Record each call you decide in the [decision log](../docs/decisions.md) and list it in your report.
+When the request does not settle a call, follow [decide or ask](../docs/judgment.md). Record a decided call in the [decision log](../docs/decisions.md) when a later agent could face it again.
 
 ## Evidence
 
 Put this in the PR description, or in the final report when there is no PR, so a reviewer can inspect it without rerunning anything:
 
 - The finish condition and the result: passed, failed, or inconclusive.
+- Judgment calls you decided, and any you asked about.
 - The failing reproduction before the fix.
 - The log or experiment that shows where behavior first goes wrong.
 - The red/green regression run: command, both revisions, and the assertion that failed.

@@ -19,13 +19,14 @@ Done when the check passes against the running product, has been shown to fail o
 
 ## Judgment calls
 
-When the request does not settle a call, follow [decide or ask](../docs/judgment.md). Record each call you decide in the [decision log](../docs/decisions.md) and list it in your report.
+When the request does not settle a call, follow [decide or ask](../docs/judgment.md). Record a decided call in the [decision log](../docs/decisions.md) when a later agent could face it again.
 
 ## Evidence
 
 Put this in the PR description, or in the final report when there is no PR, so a reviewer can inspect it without rerunning anything:
 
 - The finish condition and the result: passed, failed, or inconclusive.
+- Judgment calls you decided, and any you asked about.
 - The failing check from step 1, before the feature existed.
 - The command, target, and revision for each run.
 - The passing check and the deliberate-break failure, with the failing assertion.
