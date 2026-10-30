@@ -1,8 +1,8 @@
 # Decision log
 
-Calls an agent decided, or that the owner delegated to an agent, recorded so the owner can review and reverse them. Newest first. The owner marks each **Agree** or **Disagree**; disagreements become written defaults or change the [decide-or-ask](judgment.md) rule.
+Calls an agent decided, or that the owner delegated to an agent, kept as an audit trail. Newest first. Nothing here waits for approval. When the owner, a later gate failure, or a revert overturns a call, record the correction as a written default or change the [decide-or-ask](judgment.md) rule.
 
-Each entry: the change, options, the criterion, the choice, how to reverse it, and the owner's review.
+Each entry: the change, options, the criterion, the choice, and how to reverse it.
 
 ## Require the acceptance guard on main
 
@@ -11,7 +11,6 @@ Each entry: the change, options, the criterion, the choice, how to reverse it, a
 - **Criterion:** a flagged PR should not merge by accident, and the owner can still fix a broken guard.
 - **Choice:** require the `guard` check on `main`; admins are not enforced.
 - **Reverse:** remove the required check in branch protection.
-- **Owner review:** pending
 
 ## License the repo under MIT
 
@@ -20,7 +19,6 @@ Each entry: the change, options, the criterion, the choice, how to reverse it, a
 - **Criterion:** the repo is public and holds docs and small scripts others should reuse; shortest common permissive license.
 - **Choice:** MIT. Apache-2.0 adds a patent grant that matters little for docs and shell scripts.
 - **Reverse:** relicense while the owner is the only copyright holder.
-- **Owner review:** pending
 
 ## Fold Spotify's hidden verifiers into actionable failure messages
 
@@ -29,7 +27,6 @@ Each entry: the change, options, the criterion, the choice, how to reverse it, a
 - **Criterion:** fold each practice where the source's stated reason fits. Spotify hides verifier internals to keep agent context small.
 - **Choice:** fold into #3.
 - **Reverse:** edit the Spotify row in [factory practices](factory-practices.md).
-- **Owner review:** pending
 
 ## Fail the guard closed
 
@@ -38,7 +35,6 @@ Each entry: the change, options, the criterion, the choice, how to reverse it, a
 - **Criterion:** a guard that passes when it cannot see the change proves nothing.
 - **Choice:** fail on an empty list or when the files API lists fewer files than the PR changed.
 - **Reverse:** revert the check in the workflow and script.
-- **Owner review:** pending
 
 ## Block done on a failing edge case
 
@@ -47,7 +43,6 @@ Each entry: the change, options, the criterion, the choice, how to reverse it, a
 - **Criterion:** "reported" let a known failure count as done.
 - **Choice:** a failing edge case blocks done unless the owner defers it in a tracked issue.
 - **Reverse:** edit the feature and bug fix playbooks.
-- **Owner review:** pending
 
 [#17]: https://github.com/j-ctang/tangerine-works/pull/17
 [#18]: https://github.com/j-ctang/tangerine-works/pull/18
