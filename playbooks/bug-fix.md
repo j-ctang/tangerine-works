@@ -26,7 +26,7 @@ When the request does not settle a call, follow [decide or ask](../docs/judgment
 
 ## Evidence
 
-Put this in the PR description, or in the final report when there is no PR, so a reviewer can inspect it without rerunning anything:
+Put this in the PR description under an `Evidence` or `Before/After` heading, or in the final report when there is no PR, so a reviewer can inspect it without rerunning anything:
 
 - The finish condition and the result: passed, failed, or inconclusive.
 - Judgment calls you decided, and any you asked about.
@@ -35,7 +35,7 @@ Put this in the PR description, or in the final report when there is no PR, so a
 - The red/green regression run: command, both revisions, and the assertion that failed.
 - The passing rerun, plus logs or screenshots when the bug is visible in the UI.
 
-Never write "fixed" or "tested" without command output behind it.
+Never write "fixed" or "tested" without command output behind it. The [proof check](../verification/README.md#require-proof-in-every-pr) fails a PR whose description lacks it.
 
 ## Inconclusive
 
