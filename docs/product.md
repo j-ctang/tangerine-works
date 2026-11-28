@@ -2,7 +2,7 @@
 
 A software factory template that takes a GitHub issue to a merged, verified change. The owner does not review code or approve PRs. Automated gates and independent agents carry the trust that review would.
 
-This page is the target design and the first core workflow for [#4]: issue in, merged PR with evidence out. Live today: the acceptance guard, required on `main`. In progress: proof-required check ([#24]), automatic merge ([#25]), and acceptance checks generated from the issue ([#26]).
+This page is the target design and the first core workflow for [#4]: issue in, merged PR with evidence out. Live today: the acceptance guard and the proof-required check ([#24]), both required on `main`. In progress: automatic merge ([#25]) and acceptance checks generated from the issue ([#26]).
 
 ## The owner's job
 

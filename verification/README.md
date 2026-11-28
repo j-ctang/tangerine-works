@@ -42,13 +42,13 @@ The guard covers only the paths it names. When checks depend on runner config, f
 An owner who does not read code trusts a PR through its evidence, so a PR without proof fails a check. The [PR evidence workflow](../.github/workflows/pr-evidence.yml) runs on every PR open, edit, push, reopen, and ready-for-review. It fails unless the description has:
 
 - A heading named `Evidence` or `Before/After`, at any level. The section runs to the next heading of the same or higher level.
-- Under it, the result stated in words, such as passed, failed, or inconclusive.
-- For a code change, at least one of: an image (Markdown image, `<img>`, or GitHub attachment), a video file, Loom, or asciinema link, or a fenced code block with command output. Empty code blocks and HTML comments do not count.
+- Under it, a line `Result: passed`, `Result: failed`, or `Result: inconclusive`. The last such line counts. Only `passed` can merge; a failing or inconclusive result goes back to the owner.
+- For a code change, at least one of: an image or video uploaded to GitHub (a `github.com/user-attachments/` or `user-images.githubusercontent.com` link, which is what dragging a file into the description produces), or a fenced code block that has a line starting with `$ ` for the command and at least one line of output after it. An image with an empty or non-GitHub link, a code block holding only `ok`, and anything inside a comment or inline code do not count.
 - For a docs-only change, written evidence of what was checked is enough. A PR is docs-only when every changed path, including the old path of a rename, ends in `.md`.
 
-The failure message names each missing piece. Editing the description reruns the check. The check proves evidence is present, not that it is true; reviewers still judge it.
+The failure message names each missing piece. Editing the description reruns the check, and a newer run cancels an older one for the same PR. The check proves evidence is present, not that it is true; reviewers still judge it.
 
-Like the acceptance guard, the workflow loads from the base branch and never runs PR code. It reads the description and changed files from the API and fails closed if either cannot be read. Its [check script](../.github/scripts/check-pr-evidence.sh) reads the description on stdin and the changed paths from a file, so you can run it locally:
+Like the acceptance guard, the workflow loads from the base branch and never runs PR code. It reads the description and changed files from the API and fails closed if either cannot be read. The workflow first runs the script's [sample tests](../.github/scripts/test-check-pr-evidence.sh) and shellcheck from the base branch. Its [check script](../.github/scripts/check-pr-evidence.sh) reads the description on stdin and the changed paths from a file, so you can run it locally:
 
 ```sh
 # An open PR
@@ -59,7 +59,7 @@ gh pr view <number> --json body --jq .body | .github/scripts/check-pr-evidence.s
 .github/scripts/test-check-pr-evidence.sh
 ```
 
-The last command runs the check against sample descriptions, including a deliberately empty Evidence section. To block merging, make `PR evidence / check` a required status check.
+The last command runs the check against sample descriptions, including empty, fake, failed, and inconclusive evidence. To block merging, make `PR evidence / check` a required status check.
 
 ## Platform and release checks
 

@@ -12,6 +12,12 @@ permissions:
   contents: read
   pull-requests: read
 
+# One run per PR at a time: a newer edit cancels the older run, so a stale
+# run cannot report after the latest one.
+concurrency:
+  group: pr-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -20,6 +26,11 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: .github/scripts
+      - name: Test the evidence check
+        shell: bash
+        run: |
+          shellcheck .github/scripts/check-pr-evidence.sh .github/scripts/test-check-pr-evidence.sh
+          .github/scripts/test-check-pr-evidence.sh
       - name: Require inspectable evidence in the PR description
         shell: bash
         env:
