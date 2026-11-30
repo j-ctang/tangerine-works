@@ -17,7 +17,7 @@ All outcomes and metrics below are self-reported by the teams that built the sys
 | End-to-end scenarios often live outside the codebase, like a holdout set, because a stored test "can be lazily rewritten to match the code." | Adopt | Acceptance checks live under `acceptance/` and change in their own PR; see [keep acceptance checks separate](../verification/README.md#keep-acceptance-checks-separate-from-the-code-they-judge). |
 | A satisfaction score replaces pass/fail: the fraction of observed runs through all scenarios that likely satisfy the user. | Reject | The first workflow needs a clear pass/fail check; the catalog's `verify-agent` row covers trial thresholds if behavior varies. |
 | Behavioral clones of third-party services, such as Okta, Jira, and Slack, let scenarios run at volumes and rates beyond production limits. | Reject for now | No integrations exist yet; revisit if [#14] picks a stack with third-party services. |
-| "Code must not be written by humans" and "Code must not be reviewed by humans." | Reject | Conflicts with [#5], which starts with human approval and expands autonomy only on evidence. |
+| "Code must not be written by humans" and "Code must not be reviewed by humans." | Adopt | Gates and evidence replace human review; see [what Tangerine Works is](product.md). The owner still writes the outcome. |
 
 ## pstack (Lauren Tan)
 
