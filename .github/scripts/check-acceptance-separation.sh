@@ -8,6 +8,9 @@ is_check() {
     acceptance/*) return 0 ;;
     .github/scripts/check-acceptance-separation.sh) return 0 ;;
     .github/workflows/acceptance-separation.yml) return 0 ;;
+    .github/workflows/pr-evidence.yml) return 0 ;;
+    .github/scripts/check-pr-evidence.sh) return 0 ;;
+    .github/scripts/test-check-pr-evidence.sh) return 0 ;;
     *) return 1 ;;
   esac
 }
