@@ -1,0 +1,38 @@
+name: Acceptance separation
+
+# pull_request_target runs this file and the guard script from the base
+# branch, so a PR cannot weaken the guard that judges it. The job never
+# checks out or runs code from the PR.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Flag acceptance checks changed with other files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          CHANGED_FILES: ${{ github.event.pull_request.changed_files }}
+        run: |
+          files_url="repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files"
+          gh api --paginate "$files_url" --jq '.[] | .filename' > "$RUNNER_TEMP/new.txt"
+          gh api --paginate "$files_url" --jq '.[] | .previous_filename // empty' > "$RUNNER_TEMP/old.txt"
+          listed=$(wc -l < "$RUNNER_TEMP/new.txt")
+          # The files API lists at most 3000 files; an incomplete list could hide checks.
+          if [ "$listed" -lt "$CHANGED_FILES" ]; then
+            echo "::error::Listed ${listed} of ${CHANGED_FILES} changed files, so the guard cannot verify this PR. Split it."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/new.txt" "$RUNNER_TEMP/old.txt" | .github/scripts/check-acceptance-separation.sh
