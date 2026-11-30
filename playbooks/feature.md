@@ -17,11 +17,16 @@ Done when the check passes against the running product, has been shown to fail o
 5. **Cover more than the happy path.** Try empty, huge, malformed, and duplicate input, slow or failed network, dates and time zones, a second user or concurrent run, and restart with persisted data where they apply. Done when each applicable case passes. A failing case blocks done unless the owner agrees to defer it in a tracked issue.
 6. **Sweep blind spots.** Confirm you did not weaken assertions to pass, mock out the code under test, or edit acceptance checks you do not own without approval. Check that no secrets or personal data reached code, logs, or commits. Update docs and examples the change made wrong. Done when each applicable risk is named with how it was handled.
 
+## Judgment calls
+
+When the request does not settle a call, follow [decide or ask](../docs/judgment.md). Record a decided call in the [decision log](../docs/decisions.md) when a later agent could face it again.
+
 ## Evidence
 
 Put this in the PR description, or in the final report when there is no PR, so a reviewer can inspect it without rerunning anything:
 
 - The finish condition and the result: passed, failed, or inconclusive.
+- Judgment calls you decided, and any you asked about.
 - The failing check from step 1, before the feature existed.
 - The command, target, and revision for each run.
 - The passing check and the deliberate-break failure, with the failing assertion.
