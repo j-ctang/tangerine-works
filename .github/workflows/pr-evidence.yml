@@ -1,0 +1,62 @@
+name: PR evidence
+
+# pull_request_target runs this file and the check script from the base
+# branch, so a PR cannot weaken the check that judges it. The job never
+# checks out or runs code from the PR. The PR description is untrusted:
+# it is fetched from the API into a file and only ever read by the script.
+on:
+  pull_request_target:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+# One run per PR at a time: a newer edit cancels the older run, so a stale
+# run cannot report after the latest one.
+concurrency:
+  group: pr-evidence-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Test the evidence check
+        shell: bash
+        run: |
+          shellcheck .github/scripts/check-pr-evidence.sh .github/scripts/test-check-pr-evidence.sh
+          .github/scripts/test-check-pr-evidence.sh
+      - name: Require inspectable evidence in the PR description
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          pr_url="repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}"
+          # Fetch the current description and file count, not the event's
+          # copy, so a rerun after an edit judges the latest description.
+          gh api "$pr_url" > "$RUNNER_TEMP/pr.json"
+          jq -r '.body // ""' "$RUNNER_TEMP/pr.json" > "$RUNNER_TEMP/body.md"
+          changed=$(jq -r '.changed_files' "$RUNNER_TEMP/pr.json")
+          case "$changed" in
+            '' | *[!0-9]*)
+              echo "::error::Cannot read the changed file count, so the check cannot verify this PR."
+              exit 1
+              ;;
+          esac
+          gh api --paginate "$pr_url/files" --jq '.[] | .filename' > "$RUNNER_TEMP/new.txt"
+          gh api --paginate "$pr_url/files" --jq '.[] | .previous_filename // empty' > "$RUNNER_TEMP/old.txt"
+          listed=$(wc -l < "$RUNNER_TEMP/new.txt")
+          # The files API lists at most 3000 files; an incomplete list could
+          # make a code change look docs-only.
+          if [ "$listed" -lt "$changed" ]; then
+            echo "::error::Listed ${listed} of ${changed} changed files, so the check cannot verify this PR. Split it."
+            exit 1
+          fi
+          cat "$RUNNER_TEMP/new.txt" "$RUNNER_TEMP/old.txt" > "$RUNNER_TEMP/files.txt"
+          .github/scripts/check-pr-evidence.sh "$RUNNER_TEMP/files.txt" < "$RUNNER_TEMP/body.md"
