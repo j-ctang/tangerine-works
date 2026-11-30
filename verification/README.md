@@ -14,7 +14,7 @@ Use this catalog when adding CI to a product repo. The commands below are sugges
 | `verify-privacy <target>` | After opt-out, a test server sees no disallowed telemetry. Also exercise the enabled path so the check can detect whether telemetry is working at all. | Changes to telemetry, consent, or the transport they use. |
 | `verify-downstream <artifact>` | Install the candidate in a representative dependent project and run its normal workflow. | Changes to packages, plugins, SDKs, or other artifacts consumed downstream. |
 
-For bug fixes, record the original reproduction, the log or experiment that locates the first incorrect behavior, and the passing rerun. A reviewer can challenge weak assertions or missing causal evidence. Keep automated review comments advisory.
+For bug fixes, record the original reproduction, the log or experiment that locates the first incorrect behavior, and the passing rerun. A reviewer can challenge weak assertions or missing causal evidence. Automated review findings block only when a rerun proves them; unproven comments stay advisory.
 
 ## Keep acceptance checks separate from the code they judge
 
