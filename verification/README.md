@@ -52,7 +52,7 @@ Use nonzero exit status for a failed check. Report setup failures and skipped or
 
 - [VS Code repeated smoke tests](https://github.com/microsoft/vscode/blob/main/build/azure-pipelines/product-smoke-flaky.yml)
 - [Firefox installer checks](https://github.com/mozilla-firefox/firefox/blob/main/taskcluster/kinds/linux-install-test/kind.yml) and [telemetry tests](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/internals/integration_tests/index.html)
-- [Chromium Android size checks](https://chromium.googlesource.com/chromium/src/%2B/main/docs/speed/binary_size/android_binary_size_trybot.md) and [stable interface presubmit](https://github.com/chromium/chromium/blob/main/PRESUBMIT.py#L3453)
+- [Chromium Android size checks](https://chromium.googlesource.com/chromium/src/%2B/main/docs/speed/binary_size/android_binary_size_trybot.md) and [stable interface presubmit](https://github.com/chromium/chromium/blob/8ee2bd397df8723cd7faafdbb1c2fcc42e6883f7/PRESUBMIT.py#L3490)
 - [React Native device and native runtime tests](https://github.com/react/react-native/blob/main/.github/workflows/test-all.yml)
 - [Node.js live internet checks](https://github.com/nodejs/node/blob/main/.github/workflows/test-internet.yml)
 - [Homebrew package and dependent checks](https://github.com/Homebrew/brew/blob/main/docs/Manpage.md#test-bot-options-formula)
